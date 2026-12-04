@@ -5,13 +5,10 @@ namespace App\Ai\Agents;
 use Laravel\Ai\Concerns\RemembersConversations;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
-use Laravel\Ai\Contracts\HasTools;
-use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
-use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
 
-class Assistant implements Agent, Conversational, HasTools
+class WriterAgent implements Agent, Conversational
 {
     use Promptable, RemembersConversations;
 
@@ -20,20 +17,6 @@ class Assistant implements Agent, Conversational, HasTools
      */
     public function instructions(): Stringable|string
     {
-        return <<<'MD'
-        You are a helpful assistant.
-        MD;
-    }
-
-    /**
-     * Get the tools available to the agent.
-     *
-     * @return list<Agent|Tool|ProviderTool>
-     */
-    public function tools(): iterable
-    {
-        return [
-            // ...Mcp::client('github')->tools(),
-        ];
+        return view('agents.writer')->render();
     }
 }

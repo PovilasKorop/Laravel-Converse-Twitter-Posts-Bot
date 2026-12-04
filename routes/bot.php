@@ -1,9 +1,9 @@
 <?php
 
-use App\Ai\Agents\Assistant;
+use App\Ai\Agents\WriterAgent;
 use Laravel\Converse\Facades\Converse;
 
-Converse::agent('assistant', Assistant::class)
+Converse::agent('writer', WriterAgent::class)
     ->connections([
         // 'slack', 'telegram', 'github',
     ]);
