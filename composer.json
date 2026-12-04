@@ -7,6 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "aws/aws-sdk-php": "^3.411",
         "laravel/ai": "^1.4.2",
         "laravel/converse": "^1.0.0",
         "laravel/framework": "^13.44.1",
